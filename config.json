@@ -1,0 +1,132 @@
+{
+  "dark_mode": "auto",
+  "name": "郑瀚威",
+  "initials": "ZHW",
+  "avatar_url": "avatar.jpg",
+  "email": "3240106163@zju.edu.cn",
+  "bio": "浙江大学人工智能学院工业设计本科生，关注 AI 音乐体验、音乐可视化，以及 LLM 复杂情感可解释性与人机交互。",
+  "role": "Undergraduate Student, Industrial Design",
+  "location": "Hangzhou, Zhejiang / Zhangping, Fujian",
+  "affiliation": "浙江大学人工智能学院 · 工业设计",
+  "introduction_file": "Introduction.md",
+  "theme": {
+    "primary_color": "#36A8E8",
+    "secondary_color": "#E33B2F",
+    "dark_primary_color": "#9DDCFF",
+    "dark_secondary_color": "#FF8C78"
+  },
+  "background": {
+    "image": "background.png",
+    "blur": 0,
+    "overlay_opacity": 0.14,
+    "overlay_color": "#FFFFFF",
+    "dark_overlay_color": "#06101D"
+  },
+  "stats": [
+    {
+      "value": "ZJU",
+      "label": "浙江大学"
+    },
+    {
+      "value": "大二",
+      "label": "本科阶段"
+    },
+    {
+      "value": "AI Music / HCI",
+      "label": "研究兴趣"
+    },
+    {
+      "value": "浙江大学学生绿之源协会",
+      "label": "组织经历"
+    }
+  ],
+  "tags": [
+    {
+      "name": "AI 音乐体验",
+      "color": "#2F9FE0",
+      "icon": "fa-music"
+    },
+    {
+      "name": "音乐可视化 / MIR",
+      "color": "#2BA7A7",
+      "icon": "fa-wave-square"
+    },
+    {
+      "name": "LLM 情感可解释性",
+      "color": "#D94435",
+      "icon": "fa-brain"
+    },
+    {
+      "name": "Human-AI Interaction",
+      "color": "#171B23",
+      "icon": "fa-comments"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Python / PyTorch",
+      "icon": "fa-code"
+    },
+    {
+      "name": "HuggingFace Transformers",
+      "icon": "fa-robot"
+    },
+    {
+      "name": "RepE / 机制可解释性",
+      "icon": "fa-microscope"
+    },
+    {
+      "name": "Vue/React + ECharts",
+      "icon": "fa-chart-area"
+    },
+    {
+      "name": "Unity / C#",
+      "icon": "fa-cube"
+    },
+    {
+      "name": "VFX Graph / Shader Graph",
+      "icon": "fa-wand-magic-sparkles"
+    },
+    {
+      "name": "MIR 数据管线",
+      "icon": "fa-sliders"
+    },
+    {
+      "name": "交互原型与用户研究",
+      "icon": "fa-object-group"
+    }
+  ],
+  "activity_data": [36, 38, 44, 48, 52, 58, 57, 63, 68, 73, 70, 76],
+  "projects": [
+    {
+      "title": "LLM 复杂情感可解释性分析工具",
+      "organization": "SRTP / 复杂情感识别研究",
+      "period": "Recent",
+      "description": "参与设计面向 AI 安全、情感对齐与计算心理学研究的“认知逆向工程流水线”。项目基于 RepE、隐藏状态读取、PCA/均值差分、向量解耦与 Steering/Knockout 因果干预，探索 LLM 在嫉妒等复杂情感中的因子权重、表征涌现层与可视化解释方式；承担后端搭建、文献与用户/算法调研、论文撰写相关工作。",
+      "tags": ["RepE", "Mechanistic Interpretability", "Causal Intervention", "HCI"]
+    },
+    {
+      "title": "华为音乐数字艺术智能可视化",
+      "organization": "NextLab × 华为高校合作项目 / AI 艺术主题",
+      "period": "Recent",
+      "description": "参与 Unity 音乐可视化/沉浸式视觉演出系统设计，将预分析 MIR JSON 中的 tempo、beat、rms、pitch、spectral centroid、chapter_tag 等信号映射到场景路由、VFX/Shader、程序化山体、水流粒子与镜头运动，支持国风、摇滚、电子等风格的动态视觉呈现。",
+      "tags": ["AI + 音乐", "MIR", "Unity", "VFX Graph", "Shader Graph"]
+    },
+    {
+      "title": "浙江大学学生绿之源协会",
+      "organization": "副会长",
+      "period": "Now",
+      "description": "现任浙江大学学生绿之源协会副会长。绿之源为浙江大学唯一五星环保社团，并蝉联 15 年十佳社团。",
+      "tags": ["Leadership", "Sustainability", "Student Organization"]
+    }
+  ],
+  "contact": {
+    "zju": "3240106163@zju.edu.cn",
+    "github": "https://github.com/xihucuyudaichi",
+    "qq": "1552838912",
+    "wechat": "",
+    "bilibili": "",
+    "douyin": "",
+    "xiaohongshu": ""
+  }
+}

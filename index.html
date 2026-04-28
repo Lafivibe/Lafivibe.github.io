@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>郑瀚威 - 个人主页</title>
+    <!-- 网页图标，使用用户头像并确保是圆形的 -->
+    
+    <link rel="icon" href="avatar.jpg" type="image/png">
+    <!-- 使用SVG过滤器确保头像显示为圆形 -->
+    <svg width="0" height="0" style="position:absolute;">
+        <filter id="roundAvatar">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="0" result="blur"/>
+            <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo"/>
+            <feComposite in="SourceGraphic" in2="goo" operator="atop"/>
+        </filter>
+    </svg>
+    <style>
+        link[rel="icon"] {
+            filter: url(#roundAvatar);
+        }
+    </style>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- Tailwind Typography Plugin -->
+    <script>
+        // 应用 Markdown 样式的函数
+        function applyMarkdownStyles() {
+            const readmeContent = document.getElementById('readme-content');
+            if (readmeContent) {
+                const h1Elements = readmeContent.querySelectorAll('h1');
+                const h2Elements = readmeContent.querySelectorAll('h2');
+                const h3Elements = readmeContent.querySelectorAll('h3');
+                const h4Elements = readmeContent.querySelectorAll('h4');
+                const pElements = readmeContent.querySelectorAll('p');
+                const ulElements = readmeContent.querySelectorAll('ul');
+                const olElements = readmeContent.querySelectorAll('ol');
+                const liElements = readmeContent.querySelectorAll('li');
+                const codeElements = readmeContent.querySelectorAll('code');
+                const preElements = readmeContent.querySelectorAll('pre');
+                const aElements = readmeContent.querySelectorAll('a');
+                const imgElements = readmeContent.querySelectorAll('img');
+                const blockquoteElements = readmeContent.querySelectorAll('blockquote');
+                const hrElements = readmeContent.querySelectorAll('hr');
+                const tableElements = readmeContent.querySelectorAll('table');
+                
+                h1Elements.forEach(el => {
+                    if (!el.className.includes('font-bold')) {
+                        el.className = 'text-4xl font-bold mt-8 mb-4 text-gray-900 dark:text-white border-b pb-3 border-gray-300 dark:border-gray-700';
+                    }
+                });
+                h2Elements.forEach(el => {
+                    if (!el.className.includes('font-bold')) {
+                        el.className = 'text-3xl font-bold mt-6 mb-3 text-gray-900 dark:text-white border-b pb-2 border-gray-300 dark:border-gray-700';
+                    }
+                });
+                h3Elements.forEach(el => {
+                    if (!el.className.includes('font-bold')) {
+                        el.className = 'text-2xl font-bold mt-5 mb-2 text-gray-900 dark:text-white';
+                    }
+                });
+                h4Elements.forEach(el => {
+                    if (!el.className.includes('font-bold')) {
+                        el.className = 'text-xl font-bold mt-4 mb-2 text-gray-900 dark:text-white';
+                    }
+                });
+                pElements.forEach(el => {
+                    if (!el.className.includes('text-gray')) {
+                        el.className = 'mb-4 text-gray-700 dark:text-gray-300 leading-relaxed';
+                    }
+                });
+                ulElements.forEach(el => {
+                    if (!el.className.includes('list-disc')) {
+                        el.className = 'list-disc list-inside mb-4 ml-4 text-gray-700 dark:text-gray-300 space-y-1';
+                    }
+                });
+                olElements.forEach(el => {
+                    if (!el.className.includes('list-decimal')) {
+                        el.className = 'list-decimal list-inside mb-4 ml-4 text-gray-700 dark:text-gray-300 space-y-1';
+                    }
+                });
+                liElements.forEach(el => {
+                    if (!el.className.includes('mb')) {
+                        el.className = 'mb-1';
+                    }
+                });
+                codeElements.forEach(el => {
+                    if (el.parentElement.tagName !== 'PRE' && !el.className.includes('bg-gray')) {
+                        el.className = 'bg-gray-200 dark:bg-gray-700 px-2 py-1 rounded text-red-600 dark:text-red-400 font-mono text-sm break-words';
+                    }
+                });
+                preElements.forEach(el => {
+                    if (!el.className.includes('bg-gray-900')) {
+                        el.className = 'bg-gray-900 dark:bg-gray-950 text-gray-100 p-4 rounded-lg overflow-x-auto mb-4 text-sm';
+                    }
+                });
+                aElements.forEach(el => {
+                    if (!el.className.includes('text-blue')) {
+                        el.className = 'text-blue-600 dark:text-blue-400 hover:underline font-semibold';
+                    }
+                });
+                imgElements.forEach(el => {
+                    if (!el.className.includes('max-w-full')) {
+                        el.className = 'max-w-full h-auto rounded-lg my-4 shadow-lg';
+                    }
+                });
+                blockquoteElements.forEach(el => {
+                    if (!el.className.includes('border-l')) {
+                        el.className = 'border-l-4 border-gray-400 dark:border-gray-600 bg-gray-100 dark:bg-gray-800 pl-4 py-2 my-4 text-gray-700 dark:text-gray-300 italic';
+                    }
+                });
+                hrElements.forEach(el => {
+                    if (!el.className.includes('border')) {
+                        el.className = 'my-6 border-t border-gray-300 dark:border-gray-700';
+                    }
+                });
+                tableElements.forEach(el => {
+                    if (!el.className.includes('min-w-full')) {
+                        el.className = 'min-w-full border-collapse border border-gray-300 dark:border-gray-700 my-4';
+                    }
+                });
+                
+                // 为 table 的 th 和 td 添加样式
+                const thElements = readmeContent.querySelectorAll('th');
+                const tdElements = readmeContent.querySelectorAll('td');
+                
+                thElements.forEach(el => {
+                    if (!el.className.includes('bg')) {
+                        el.className = 'bg-gray-200 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 px-4 py-2 font-semibold text-gray-900 dark:text-white text-left';
+                    }
+                });
+                
+                tdElements.forEach(el => {
+                    if (!el.className.includes('border')) {
+                        el.className = 'border border-gray-300 dark:border-gray-700 px-4 py-2 text-gray-700 dark:text-gray-300';
+                    }
+                });
+            }
+        }
+        
+        // 在 DOM 加载完成后立即应用样式
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', applyMarkdownStyles);
+        } else {
+            applyMarkdownStyles();
+        }
+    </script>
+    <!-- 配置 Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            DEFAULT: '#36A8E8',
+                            dark: '#9DDCFF'
+                        },
+                        secondary: {
+                            DEFAULT: '#E33B2F',
+                            dark: '#FF8C78'
+                        },
+                        'primary-dark': '#9DDCFF',
+                        'secondary-dark': '#FF8C78'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', '"HarmonyOS Sans SC"', '"PingFang SC"', '"Microsoft YaHei UI"', '"Microsoft YaHei"', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 3s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                    },
+                },
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-gradient {
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .bg-gradient-custom {
+                background: linear-gradient(135deg, #36A8E8 0%, #7ccfff 42%, #E33B2F 100%);
+                box-shadow: 0 10px 24px rgba(54, 168, 232, 0.22), 0 4px 12px rgba(227, 59, 47, 0.12);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 24px 58px -24px rgba(18, 27, 36, 0.28), 0 10px 26px -18px rgba(54, 168, 232, 0.34);
+            }
+            /* 云母效果和边框光效 */
+            .glass-panel {
+                background: linear-gradient(135deg, rgba(255, 255, 255, 0.42), rgba(240, 249, 255, 0.22)) !important;
+                backdrop-filter: blur(26px) saturate(1.55) contrast(1.03);
+                -webkit-backdrop-filter: blur(26px) saturate(1.55) contrast(1.03);
+                border: 1px solid rgba(23, 27, 35, 0.14);
+                box-shadow: 0 22px 58px rgba(18, 27, 36, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 0 0 1px rgba(54, 168, 232, 0.08);
+                position: relative;
+                overflow: hidden;
+            }
+            .glass-panel::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, #36A8E8, transparent);
+                animation: border-glow 4s ease-in-out infinite;
+            }
+            .glass-panel::before {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, #E33B2F, transparent);
+                animation: border-glow 4s ease-in-out infinite reverse;
+            }
+            /* 深色模式下的边框光效 */
+            .dark .glass-panel::after {
+                background: linear-gradient(90deg, transparent, #9DDCFF, transparent);
+            }
+            .dark .glass-panel::before {
+                background: linear-gradient(90deg, transparent, #FF8C78, transparent);
+            }
+            .dark .glass-panel {
+                background: linear-gradient(135deg, rgba(6, 16, 29, 0.56), rgba(12, 30, 47, 0.34)) !important;
+                border: 1px solid rgba(157, 220, 255, 0.22);
+                box-shadow: 0 22px 58px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 0 1px rgba(255, 140, 120, 0.06);
+            }
+            @keyframes border-glow {
+                0%, 100% { opacity: 0.3; }
+                50% { opacity: 1; }
+            }
+        }
+    </style>
+    <style>
+        :root {
+            --ink: #171b23;
+            --ink-soft: rgba(23, 27, 35, 0.72);
+            --ice: #36A8E8;
+            --ice-soft: rgba(54, 168, 232, 0.18);
+            --signal-red: #E33B2F;
+            --warm-note: #f4c84f;
+            --scroll-progress: 0%;
+        }
+
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(54, 168, 232, 0.30);
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: content-box;
+            transition: background 0.3s ease;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(54, 168, 232, 0.55);
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: rgba(157, 220, 255, 0.25);
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+        .dark ::-webkit-scrollbar-thumb:hover {
+            background: rgba(157, 220, 255, 0.45);
+            border: 2px solid transparent;
+            background-clip: content-box;
+        }
+
+        /* 阅读进度条 */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: var(--scroll-progress);
+            height: 3px;
+            background: linear-gradient(90deg, #36A8E8, #E33B2F);
+            z-index: 9999;
+            transition: width 0.1s linear;
+            box-shadow: 0 0 10px rgba(54, 168, 232, 0.4);
+        }
+        .dark .progress-bar {
+            background: linear-gradient(90deg, #9DDCFF, #FF8C78);
+            box-shadow: 0 0 10px rgba(157, 220, 255, 0.3);
+        }
+
+        /* 回到顶部按钮 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #36A8E8, #E33B2F);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            opacity: 0;
+            transform: translateY(20px) scale(0.8);
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 9998;
+            box-shadow: 0 4px 15px rgba(54, 168, 232, 0.35);
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .back-to-top:hover {
+            transform: translateY(-3px) scale(1.08);
+            box-shadow: 0 8px 25px rgba(54, 168, 232, 0.45);
+        }
+        .dark .back-to-top {
+            background: linear-gradient(135deg, #9DDCFF, #FF8C78);
+            box-shadow: 0 4px 15px rgba(157, 220, 255, 0.25);
+        }
+        .dark .back-to-top:hover {
+            box-shadow: 0 8px 25px rgba(157, 220, 255, 0.35);
+        }
+
+        /* 页脚社交图标悬停动效 */
+        footer .space-x-4 a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+        }
+        footer .space-x-4 a::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        footer .space-x-4 a:hover {
+            transform: translateY(-4px) scale(1.15);
+        }
+        footer .space-x-4 a:hover::before {
+            opacity: 0.12;
+            transform: scale(1);
+        }
+        footer .space-x-4 a i {
+            position: relative;
+            z-index: 1;
+        }
+        footer .space-x-4 a:hover i {
+            filter: drop-shadow(0 0 6px currentColor);
+        }
+
+        /* 卡片微交互增强 */
+        .card-hover {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        .card-hover:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 32px 70px -28px rgba(18, 27, 36, 0.32), 0 12px 30px -20px rgba(54, 168, 232, 0.38);
+        }
+        .dark .card-hover:hover {
+            box-shadow: 0 32px 70px -28px rgba(0, 0, 0, 0.5), 0 12px 30px -20px rgba(157, 220, 255, 0.2);
+        }
+
+        /* 滚动触发动画基类 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal-left.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal-right.revealed {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.92);
+            transition: opacity 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .reveal-scale.revealed {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        body {
+            font-family: Inter, "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+            color: var(--ink);
+            line-height: 1.65;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .dark body {
+            color: #edf8ff;
+        }
+
+        h1, h2, h3, .font-bold {
+            letter-spacing: 0;
+            text-wrap: balance;
+        }
+        
+        /* 背景样式 */
+        body {
+            
+            background-color: #fbfdff;
+            
+        }
+        
+        /* 在没有背景图片时使用默认背景色 */
+        
+
+        .site-nav {
+            background: rgba(255, 255, 255, 0.38) !important;
+            backdrop-filter: blur(22px) saturate(1.45);
+            -webkit-backdrop-filter: blur(22px) saturate(1.45);
+            border-bottom: 1px solid rgba(23, 27, 35, 0.10);
+            box-shadow: 0 12px 34px rgba(18, 27, 36, 0.08);
+        }
+
+        .dark .site-nav {
+            background: rgba(6, 16, 29, 0.62) !important;
+            border-bottom-color: rgba(157, 220, 255, 0.18);
+        }
+
+        .site-nav button,
+        .site-nav a {
+            border: 1px solid transparent;
+        }
+
+        .site-nav button:hover,
+        .site-nav a:hover {
+            background: rgba(255, 255, 255, 0.42) !important;
+            border-color: rgba(54, 168, 232, 0.18);
+        }
+
+        .dark .site-nav button:hover,
+        .dark .site-nav a:hover {
+            background: rgba(157, 220, 255, 0.10) !important;
+        }
+
+        #theme-toggle .hidden {
+            display: none !important;
+        }
+
+        .dark #theme-toggle .dark\:hidden {
+            display: none !important;
+        }
+
+        .dark #theme-toggle .dark\:block {
+            display: inline-block !important;
+        }
+        
+        /* 背景图片容器 */
+        .bg-container {
+            
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            
+        }
+        
+        /* 背景图片 */
+        .bg-image {
+            
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('default/background.png');
+            background-size: cover;
+            background-position: center right;
+            filter: blur(0px) saturate(1.04) contrast(1.03);
+            transform: scale(1.01); /* 略微放大以避免边缘出现空白 */
+            
+        }
+        
+        /* 背景遮罩 */
+        .bg-overlay {
+            
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 80% 46%, rgba(54, 168, 232, 0.16), transparent 26%),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.22) 42%, rgba(255, 255, 255, 0.04) 100%);
+            opacity: 0.14;
+            
+        }
+        
+        /* 深色模式下的背景遮罩 */
+        .dark .bg-overlay {
+            
+            background:
+                radial-gradient(circle at 80% 46%, rgba(157, 220, 255, 0.18), transparent 28%),
+                linear-gradient(90deg, rgba(6, 16, 29, 0.82) 0%, rgba(6, 16, 29, 0.46) 48%, rgba(6, 16, 29, 0.24) 100%);
+            opacity: 0.78;
+            
+        }
+        
+        /* 动画样式 */
+        .avatar-glow {
+            animation: glow 3s ease-in-out infinite alternate;
+            outline: 1px solid rgba(23, 27, 35, 0.12);
+            outline-offset: 3px;
+        }
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.50), 0 0 18px rgba(54, 168, 232, 0.26);
+            }
+            to {
+                box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.58), 0 0 28px rgba(54, 168, 232, 0.42), 0 0 18px rgba(227, 59, 47, 0.18);
+            }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .readme-content {
+            animation: slideIn 0.8s ease-out;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .repo-item {
+            background: rgba(255, 255, 255, 0.34) !important;
+            border: 1px solid rgba(23, 27, 35, 0.10);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58);
+            transition: all 0.3s ease;
+        }
+        .dark .repo-item {
+            background: rgba(10, 24, 40, 0.42) !important;
+            border-color: rgba(157, 220, 255, 0.16);
+        }
+        .repo-item:hover {
+            transform: translateX(5px);
+            border-color: rgba(54, 168, 232, 0.40);
+            background: rgba(255, 255, 255, 0.46) !important;
+        }
+        .dark .repo-item:hover {
+            background: rgba(14, 34, 55, 0.58) !important;
+            border-color: rgba(157, 220, 255, 0.30);
+        }
+        .info-tile {
+            background: rgba(255, 255, 255, 0.36) !important;
+            border: 1px solid rgba(23, 27, 35, 0.10);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.60);
+        }
+        .dark .info-tile {
+            background: rgba(10, 24, 40, 0.42) !important;
+            border-color: rgba(157, 220, 255, 0.16);
+        }
+        .project-tag {
+            background: rgba(255, 255, 255, 0.44) !important;
+            border: 1px solid rgba(23, 27, 35, 0.10);
+        }
+        .dark .project-tag {
+            background: rgba(6, 16, 29, 0.42) !important;
+            border-color: rgba(157, 220, 255, 0.14);
+        }
+        .tech-icon {
+            filter: drop-shadow(0 0 5px rgba(54, 168, 232, 0.45));
+        }
+        .glass-panel h1,
+        .glass-panel h2,
+        .glass-panel h3 {
+            color: rgba(23, 27, 35, 0.94);
+        }
+        .dark .glass-panel h1,
+        .dark .glass-panel h2,
+        .dark .glass-panel h3 {
+            color: rgba(237, 248, 255, 0.96);
+        }
+        .glass-panel p,
+        .glass-panel li,
+        .glass-panel span {
+            text-shadow: 0 1px 18px rgba(255, 255, 255, 0.42);
+        }
+        .glass-panel .text-gray-600,
+        .glass-panel .text-gray-500,
+        .glass-panel .text-gray-400 {
+            color: rgba(23, 27, 35, 0.66) !important;
+        }
+        .dark .glass-panel p,
+        .dark .glass-panel li,
+        .dark .glass-panel span {
+            text-shadow: 0 1px 18px rgba(0, 0, 0, 0.34);
+        }
+        .dark .glass-panel .text-gray-600,
+        .dark .glass-panel .text-gray-500,
+        .dark .glass-panel .text-gray-400 {
+            color: rgba(237, 248, 255, 0.68) !important;
+        }
+        #readme-content {
+            color: rgba(23, 27, 35, 0.82);
+        }
+        #readme-content p,
+        #readme-content li {
+            color: rgba(23, 27, 35, 0.74) !important;
+        }
+        #readme-content a {
+            color: #147fc0 !important;
+        }
+        .dark #readme-content,
+        .dark #readme-content p,
+        .dark #readme-content li {
+            color: rgba(237, 248, 255, 0.78) !important;
+        }
+        #readme-content code {
+            background: rgba(255, 255, 255, 0.48) !important;
+            color: #b92b24 !important;
+            border: 1px solid rgba(23, 27, 35, 0.08);
+        }
+        #readme-content pre {
+            background: rgba(6, 16, 29, 0.78) !important;
+            border: 1px solid rgba(157, 220, 255, 0.14);
+        }
+        #readme-content blockquote {
+            background: rgba(255, 255, 255, 0.28) !important;
+            border-left-color: rgba(54, 168, 232, 0.56) !important;
+        }
+        #readme-content hr {
+            border-color: rgba(23, 27, 35, 0.14) !important;
+        }
+        #readme-content table,
+        #readme-content th,
+        #readme-content td {
+            border-color: rgba(23, 27, 35, 0.14) !important;
+        }
+        #readme-content th {
+            background: rgba(255, 255, 255, 0.36) !important;
+        }
+        .dark #readme-content code {
+            background: rgba(157, 220, 255, 0.12) !important;
+            color: #ffb2a3 !important;
+            border-color: rgba(157, 220, 255, 0.18);
+        }
+        .dark #readme-content blockquote,
+        .dark #readme-content th {
+            background: rgba(6, 16, 29, 0.32) !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- 阅读进度条 -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="backToTop" aria-label="回到顶部">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- 背景容器 -->
+    <div class="bg-container">
+        <div class="bg-image"></div>
+        <div class="bg-overlay"></div>
+    </div>
+    
+    <!-- 顶部导航栏 -->
+    <nav class="site-nav fixed w-full top-0 z-50 bg-white/80 dark:bg-gray-800/80 backdrop-blur-md shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <!-- 顶栏左上角显示头像和姓名 -->
+            <div class="flex items-center space-x-3">
+                
+                <img 
+                    src="avatar.jpg" 
+                    alt="郑瀚威" 
+                    class="w-8 h-8 rounded-full border-2 border-white dark:border-gray-700 shadow-sm"
+                >
+                
+                <span class="font-bold text-lg">郑瀚威</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <!-- 极简模式开关 -->
+                <button id="minimal-mode-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors relative">
+                    <span class="sr-only">切换极简模式</span>
+                    <i class="fa-solid fa-columns text-gray-700 dark:text-gray-300"></i>
+                </button>
+                
+                <!-- 深色模式切换 -->
+                <button id="theme-toggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <i class="fa-solid fa-moon dark:hidden text-gray-700"></i>
+                    <i class="fa-solid fa-sun hidden dark:block text-yellow-400"></i>
+                </button>
+                <a href="mailto:3240106163@zju.edu.cn" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">
+                    <i class="fa-solid fa-envelope text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容 -->
+    <main class="container mx-auto px-4 pt-24 pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- 左侧个人信息 -->
+            <div class="lg:col-span-1 animate-fade-in">
+                <div class="glass-panel bg-white/30 dark:bg-gray-800/30 rounded-lg shadow-xl p-6 card-hover">
+                    <!-- 头像 -->
+                    <div class="flex justify-center mb-6">
+                        
+                        <img 
+                            src="avatar.jpg" 
+                            alt="郑瀚威" 
+                            class="w-36 h-36 rounded-full border-4 border-white dark:border-gray-700 shadow-lg avatar-glow object-cover"
+                        >
+                        
+                    </div>
+                    <!-- 基本信息 -->
+                    <div class="text-center mb-6">
+                        <h1 class="text-2xl font-bold mb-2">郑瀚威</h1>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">浙江大学人工智能学院工业设计本科生，关注 AI 音乐体验、音乐可视化，以及 LLM 复杂情感可解释性与人机交互。</p>
+                        <div class="space-y-1 text-sm text-gray-600 dark:text-gray-400 mb-5">
+                            
+                            <p><i class="fa-solid fa-building-columns mr-2 text-primary dark:text-primary-dark"></i>浙江大学人工智能学院 · 工业设计</p>
+                            
+                            
+                            <p><i class="fa-solid fa-location-dot mr-2 text-primary dark:text-primary-dark"></i>Hangzhou, Zhejiang / Zhangping, Fujian</p>
+                            
+                            
+                            <p><i class="fa-solid fa-envelope mr-2 text-primary dark:text-primary-dark"></i>3240106163@zju.edu.cn</p>
+                            
+                        </div>
+                        <a 
+                            href="mailto:3240106163@zju.edu.cn" 
+                            class="inline-flex items-center px-4 py-2 rounded-full bg-gradient-custom text-white font-medium hover:opacity-90 transition-opacity"
+                        >
+                            <i class="fa-solid fa-paper-plane mr-2"></i>
+                            联系我
+                        </a>
+                    </div>
+                    <!-- 统计信息 -->
+                    <div class="grid grid-cols-2 gap-4">
+                        
+                        <div class="info-tile bg-gray-100 dark:bg-gray-700 rounded-lg p-4 text-center">
+                            <div class="text-xl font-bold text-primary dark:text-primary-dark mb-1">ZJU</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">浙江大学</div>
+                        </div>
+                        
+                        <div class="info-tile bg-gray-100 dark:bg-gray-700 rounded-lg p-4 text-center">
+                            <div class="text-xl font-bold text-primary dark:text-primary-dark mb-1">大二</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">本科阶段</div>
+                        </div>
+                        
+                        <div class="info-tile bg-gray-100 dark:bg-gray-700 rounded-lg p-4 text-center">
+                            <div class="text-xl font-bold text-primary dark:text-primary-dark mb-1">AI Music / HCI</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">研究兴趣</div>
+                        </div>
+                        
+                        <div class="info-tile bg-gray-100 dark:bg-gray-700 rounded-lg p-4 text-center">
+                            <div class="text-xl font-bold text-primary dark:text-primary-dark mb-1">浙江大学学生绿之源协会</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">组织经历</div>
+                        </div>
+                        
+                    </div>
+                    <!-- 方向标签 -->
+                    <div class="mt-6">
+                        <h3 class="text-lg font-semibold mb-3">兴趣方向</h3>
+                        <div class="flex flex-wrap gap-2">
+                            
+                                <span class="px-3 py-1 rounded-full text-sm flex items-center text-white dark:text-white" style="background-color: #2F9FE0;">
+                                    <i class="fa-solid fa-music mr-1 tech-icon"></i>
+                                    AI 音乐体验
+                                </span>
+                            
+                                <span class="px-3 py-1 rounded-full text-sm flex items-center text-white dark:text-white" style="background-color: #2BA7A7;">
+                                    <i class="fa-solid fa-wave-square mr-1 tech-icon"></i>
+                                    音乐可视化 / MIR
+                                </span>
+                            
+                                <span class="px-3 py-1 rounded-full text-sm flex items-center text-white dark:text-white" style="background-color: #D94435;">
+                                    <i class="fa-solid fa-brain mr-1 tech-icon"></i>
+                                    LLM 情感可解释性
+                                </span>
+                            
+                                <span class="px-3 py-1 rounded-full text-sm flex items-center text-white dark:text-white" style="background-color: #171B23;">
+                                    <i class="fa-solid fa-comments mr-1 tech-icon"></i>
+                                    Human-AI Interaction
+                                </span>
+                            
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6">
+                        <h3 class="text-lg font-semibold mb-3">技能与方法</h3>
+                        <div class="flex flex-wrap gap-2">
+                            
+                                <span class="project-tag px-3 py-1 rounded-full text-sm flex items-center text-gray-700 dark:text-gray-200">
+                                    <i class="fa-solid fa-code mr-1 tech-icon text-primary dark:text-primary-dark"></i>
+                                    Python / PyTorch
+                                </span>
+                            
+                                <span class="project-tag px-3 py-1 rounded-full text-sm flex items-center text-gray-700 dark:text-gray-200">
+                                    <i class="fa-solid fa-robot mr-1 tech-icon text-primary dark:text-primary-dark"></i>
+                                    HuggingFace Transformers
+                                </span>
+                            
+                                <span class="project-tag px-3 py-1 rounded-full text-sm flex items-center text-gray-700 dark:text-gray-200">
+                                    <i class="fa-solid fa-microscope mr-1 tech-icon text-primary dark:text-primary-dark"></i>
+                                    RepE / 机制可解释性
+                                </span>
+                            
+                                <span class="project-tag px-3 py-1 rounded-full text-sm flex items-center text-gray-700 dark:text-gray-200">
+                                    <i class="fa-solid fa-chart-area mr-1 tech-icon text-primary dark:text-primary-dark"></i>
+                                    Vue/React + ECharts
+                                </span>
+                            
+                                <span class="project-tag px-3 py-1 rounded-full text-sm flex items-center text-gray-700 dark:text-gray-200">
+                                    <i class="fa-solid fa-cube mr-1 tech-icon text-primary dark:text-primary-dark"></i>
+                                    Unity / C#
+                                </span>
+                            
+                                <span class="project-tag px-3 py-1 rounded-full text-sm flex items-center text-gray-700 dark:text-gray-200">
+                                    <i class="fa-solid fa-wand-magic-sparkles mr-1 tech-icon text-primary dark:text-primary-dark"></i>
+                                    VFX Graph / Shader Graph
+                                </span>
+                            
+                                <span class="project-tag px-3 py-1 rounded-full text-sm flex items-center text-gray-700 dark:text-gray-200">
+                                    <i class="fa-solid fa-sliders mr-1 tech-icon text-primary dark:text-primary-dark"></i>
+                                    MIR 数据管线
+                                </span>
+                            
+                                <span class="project-tag px-3 py-1 rounded-full text-sm flex items-center text-gray-700 dark:text-gray-200">
+                                    <i class="fa-solid fa-object-group mr-1 tech-icon text-primary dark:text-primary-dark"></i>
+                                    交互原型与用户研究
+                                </span>
+                            
+                        </div>
+                    </div>
+                    
+                </div>
+                
+                <!-- 活动图表 -->
+                <div class="glass-panel bg-white/30 dark:bg-gray-800/30 rounded-lg shadow-xl p-6 mt-6 card-hover animate-fade-in" style="animation-delay: 0.2s;">
+                    <h3 class="text-lg font-semibold mb-3">年度学习与项目节奏</h3>
+                    <div class="h-64">
+                        <canvas id="activityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧内容区域 -->
+            <div class="lg:col-span-2">
+                <!-- README 内容 -->
+                <div class="glass-panel bg-white/30 dark:bg-gray-800/30 rounded-lg shadow-xl p-6 readme-content">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="fa-solid fa-file-lines text-primary dark:text-primary-dark mr-2"></i>
+                        个人介绍
+                    </h2>
+                    <div class="max-w-none" id="readme-content">
+                        <h1 id="_1">郑瀚威</h1>
+<h2 id="about">About</h2>
+<p>我目前是浙江大学人工智能学院工业设计专业大二本科生，主要关注 AI 音乐体验、音乐可视化，以及 LLM 复杂情感可解释性与人机交互等交叉方向。我希望把底层模型机制、音乐信息检索、视觉系统和用户体验设计连接起来，做既可解释、又有感知体验的交互系统。</p>
+<p>I am a second-year undergraduate student majoring in Industrial Design at the College of Artificial Intelligence, Zhejiang University. My current interests center on AI music experience, music visualization, explainable LLM emotion analysis, and human-computer interaction.</p>
+<h2 id="research-interests">Research Interests</h2>
+<ul>
+<li>AI 音乐体验与音乐数字艺术</li>
+<li>基于 MIR 的音乐可视化与视听映射</li>
+<li>LLM 复杂情感可解释性与情感对齐</li>
+<li>Human-AI Interaction 与可解释交互工具</li>
+</ul>
+<h2 id="skills">Skills</h2>
+<ul>
+<li>AI / LLM：Python、PyTorch、HuggingFace Transformers、RepE、隐藏状态读取、Prompt 与数据集构造</li>
+<li>可解释性与可视分析：PCA / 均值差分、向量解耦、层级扫描、因果干预、ECharts / D3.js</li>
+<li>音乐可视化：Unity、C#、URP、Visual Effect Graph、Shader Graph、MIR 特征映射、场景路由</li>
+<li>设计研究：用户与算法调研、交互原型、信息架构、论文与技术文档写作</li>
+</ul>
+<h2 id="recent-work">Recent Work</h2>
+<h3 id="llm">LLM 复杂情感可解释性分析工具</h3>
+<p>近期参与 LLM 复杂情感识别与可解释性工具设计，面向 AI 安全、情感对齐和计算心理学研究，探索模型在处理“嫉妒”等复杂社会情感时主要依赖哪些心理因子，以及这些因子是否与人类认知逻辑相似。</p>
+<p>项目围绕“认知逆向工程流水线”展开：通过极值对照数据、LAT 模板、隐藏状态读取、PCA / 均值差分、向量解耦与 Steering / Knockout 因果干预，定位复杂情感的表征涌现层与因子权重，并将底层分析流程转化为更易理解的可视化交互工具。</p>
+<h3 id="_2">音乐数字艺术智能可视化研究</h3>
+<p>参与 NextLab 与华为合作的音乐数字艺术智能可视化研究高校合作项目，关注 AI + 音乐、音乐数字艺术、可视化表达与交互体验之间的连接。</p>
+<p>项目以 Unity 为主要实现环境，将预分析的 MIR JSON 数据转化为视觉驱动信号：用 tempo、beat、rms、pitch、spectral centroid、chapter_tag 等特征控制场景路由、VFX/Shader 参数、程序化山体、水流粒子、熔岩/国风视觉和镜头运动，实现从“音乐结构与情感”到“沉浸式视觉演出”的映射。</p>
+<h3 id="_3">浙江大学学生绿之源协会</h3>
+<p>现任浙江大学学生绿之源协会副会长。绿之源是浙江大学唯一五星环保社团，并蝉联 15 年十佳社团。我在其中参与组织管理、活动策划与校园可持续议题传播。</p>
+<h2 id="background">Background</h2>
+<ul>
+<li>浙江大学人工智能学院 · 工业设计</li>
+<li>共青团员</li>
+<li>籍贯福建漳平</li>
+</ul>
+<h2 id="contact">Contact</h2>
+<ul>
+<li>Email: 3240106163@zju.edu.cn</li>
+<li>GitHub: https://github.com/xihucuyudaichi</li>
+</ul>
+                    </div>
+                </div>
+
+                <!-- 近期经历 -->
+                <div class="glass-panel bg-white/30 dark:bg-gray-800/30 rounded-lg shadow-xl p-6 mt-6 card-hover animate-fade-in" style="animation-delay: 0.4s;">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="fa-solid fa-briefcase text-primary dark:text-primary-dark mr-2"></i>
+                        近期项目与经历
+                    </h2>
+                    <div class="space-y-4">
+                        
+                            
+                                
+                                <div class="block p-4 bg-gray-50 dark:bg-gray-700 rounded-lg repo-item hover:bg-gray-100 dark:hover:bg-gray-600">
+                                
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="text-lg font-semibold text-primary dark:text-primary-dark">LLM 复杂情感可解释性分析工具</h3>
+                                        <span class="text-sm text-gray-500 dark:text-gray-400 flex items-center ml-3 text-right">
+                                            Recent
+                                        </span>
+                                    </div>
+                                    
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">SRTP / 复杂情感识别研究</p>
+                                    
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">参与设计面向 AI 安全、情感对齐与计算心理学研究的“认知逆向工程流水线”。项目基于 RepE、隐藏状态读取、PCA/均值差分、向量解耦与 Steering/Knockout 因果干预，探索 LLM 在嫉妒等复杂情感中的因子权重、表征涌现层与可视化解释方式；承担后端搭建、文献与用户/算法调研、论文撰写相关工作。</p>
+                                    <div class="flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-400">
+                                        
+                                        <span class="project-tag px-2 py-1 rounded-full bg-white/70 dark:bg-gray-800/70">RepE</span>
+                                        
+                                        <span class="project-tag px-2 py-1 rounded-full bg-white/70 dark:bg-gray-800/70">Mechanistic Interpretability</span>
+                                        
+                                        <span class="project-tag px-2 py-1 rounded-full bg-white/70 dark:bg-gray-800/70">Causal Intervention</span>
+                                        
+                                        <span class="project-tag px-2 py-1 rounded-full bg-white/70 dark:bg-gray-800/70">HCI</span>
+                                        
+                                    </div>
+                                
+                                </div>
+                                
+                            
+                                
+                                <div class="block p-4 bg-gray-50 dark:bg-gray-700 rounded-lg repo-item hover:bg-gray-100 dark:hover:bg-gray-600">
+                                
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="text-lg font-semibold text-primary dark:text-primary-dark">华为音乐数字艺术智能可视化</h3>
+                                        <span class="text-sm text-gray-500 dark:text-gray-400 flex items-center ml-3 text-right">
+                                            Recent
+                                        </span>
+                                    </div>
+                                    
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">NextLab × 华为高校合作项目 / AI 艺术主题</p>
+                                    
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">参与 Unity 音乐可视化/沉浸式视觉演出系统设计，将预分析 MIR JSON 中的 tempo、beat、rms、pitch、spectral centroid、chapter_tag 等信号映射到场景路由、VFX/Shader、程序化山体、水流粒子与镜头运动，支持国风、摇滚、电子等风格的动态视觉呈现。</p>
+                                    <div class="flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-400">
+                                        
+                                        <span class="project-tag px-2 py-1 rounded-full bg-white/70 dark:bg-gray-800/70">AI + 音乐</span>
+                                        
+                                        <span class="project-tag px-2 py-1 rounded-full bg-white/70 dark:bg-gray-800/70">MIR</span>
+                                        
+                                        <span class="project-tag px-2 py-1 rounded-full bg-white/70 dark:bg-gray-800/70">Unity</span>
+                                        
+                                        <span class="project-tag px-2 py-1 rounded-full bg-white/70 dark:bg-gray-800/70">VFX Graph</span>
+                                        
+                                        <span class="project-tag px-2 py-1 rounded-full bg-white/70 dark:bg-gray-800/70">Shader Graph</span>
+                                        
+                                    </div>
+                                
+                                </div>
+                                
+                            
+                                
+                                <div class="block p-4 bg-gray-50 dark:bg-gray-700 rounded-lg repo-item hover:bg-gray-100 dark:hover:bg-gray-600">
+                                
+                                    <div class="flex justify-between items-start mb-2">
+                                        <h3 class="text-lg font-semibold text-primary dark:text-primary-dark">浙江大学学生绿之源协会</h3>
+                                        <span class="text-sm text-gray-500 dark:text-gray-400 flex items-center ml-3 text-right">
+                                            Now
+                                        </span>
+                                    </div>
+                                    
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">副会长</p>
+                                    
+                                    <p class="text-gray-600 dark:text-gray-400 text-sm mb-3">现任浙江大学学生绿之源协会副会长。绿之源为浙江大学唯一五星环保社团，并蝉联 15 年十佳社团。</p>
+                                    <div class="flex flex-wrap gap-2 text-xs text-gray-500 dark:text-gray-400">
+                                        
+                                        <span class="project-tag px-2 py-1 rounded-full bg-white/70 dark:bg-gray-800/70">Leadership</span>
+                                        
+                                        <span class="project-tag px-2 py-1 rounded-full bg-white/70 dark:bg-gray-800/70">Sustainability</span>
+                                        
+                                        <span class="project-tag px-2 py-1 rounded-full bg-white/70 dark:bg-gray-800/70">Student Organization</span>
+                                        
+                                    </div>
+                                
+                                </div>
+                                
+                            
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="glass-panel bg-white/30 dark:bg-gray-800/30 shadow-inner py-6">
+        <div class="container mx-auto px-4 text-center text-gray-600 dark:text-gray-400">
+            <p>© 2026 郑瀚威. Personal homepage powered by Flask + Tailwind CSS.</p>
+            <div class="mt-3 space-x-4">
+                <!-- 联系方式图标，仅在配置了有效URL时显示 -->
+                
+                
+                <a href="mailto:3240106163@zju.edu.cn" class="hover:text-primary dark:hover:text-primary-dark transition-colors" title="3240106163@zju.edu.cn">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+                
+                
+                <a href="https://github.com/xihucuyudaichi" target="_blank" rel="noopener noreferrer" class="hover:text-primary dark:hover:text-primary-dark transition-colors" title="GitHub">
+                    <i class="fa-brands fa-github"></i>
+                </a>
+                
+                
+                
+                <a href="https://wpa.qq.com/msgrd?v=3&amp;uin=1552838912&amp;site=qq&amp;menu=yes" target="_blank" rel="noopener noreferrer" class="hover:text-primary dark:hover:text-primary-dark transition-colors" title="QQ: 1552838912">
+                    <i class="fa-brands fa-qq"></i>
+                </a>
+                
+                
+                
+                
+                
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const htmlElement = document.documentElement;
+            
+            // ===== 主题管理 =====
+            const themeToggle = document.getElementById('theme-toggle');
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const configDarkMode = 'auto';
+            
+            if (savedTheme) {
+                htmlElement.classList.toggle('dark', savedTheme === 'dark');
+            } else if (configDarkMode === 'auto') {
+                htmlElement.classList.toggle('dark', prefersDark);
+            } else if (configDarkMode === 'dark') {
+                htmlElement.classList.add('dark');
+            }
+            
+            themeToggle.addEventListener('click', function() {
+                htmlElement.classList.toggle('dark');
+                localStorage.setItem('theme', htmlElement.classList.contains('dark') ? 'dark' : 'light');
+                updateChartTheme();
+            });
+            
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(e) {
+                if (configDarkMode === 'auto' && !localStorage.getItem('theme')) {
+                    htmlElement.classList.toggle('dark', e.matches);
+                    updateChartTheme();
+                }
+            });
+            
+            // ===== 阅读进度条 =====
+            const progressBar = document.getElementById('progressBar');
+            function updateProgressBar() {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+                document.documentElement.style.setProperty('--scroll-progress', progress + '%');
+            }
+            window.addEventListener('scroll', updateProgressBar);
+            window.addEventListener('resize', updateProgressBar);
+            updateProgressBar();
+            
+            // ===== 回到顶部按钮 =====
+            const backToTop = document.getElementById('backToTop');
+            function toggleBackToTop() {
+                if (window.scrollY > 400) {
+                    backToTop.classList.add('visible');
+                } else {
+                    backToTop.classList.remove('visible');
+                }
+            }
+            window.addEventListener('scroll', toggleBackToTop);
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            // ===== 导航栏滚动效果 =====
+            const nav = document.querySelector('.site-nav');
+            let lastScrollY = 0;
+            window.addEventListener('scroll', function() {
+                const currentScrollY = window.scrollY;
+                if (currentScrollY > 80) {
+                    if (currentScrollY > lastScrollY) {
+                        nav.style.transform = 'translateY(-100%)';
+                        nav.style.transition = 'transform 0.3s ease';
+                    } else {
+                        nav.style.transform = 'translateY(0)';
+                        nav.style.transition = 'transform 0.3s ease';
+                    }
+                } else {
+                    nav.style.transform = 'translateY(0)';
+                }
+                lastScrollY = currentScrollY;
+            });
+            
+            // ===== 极简模式 =====
+            const minimalModeToggle = document.getElementById('minimal-mode-toggle');
+            const contentSections = document.querySelectorAll('div.lg\\:col-span-1, div.lg\\:col-span-2 > div');
+            const bgImage = document.querySelector('.bg-image');
+            let isMinimalMode = false;
+            
+            minimalModeToggle.addEventListener('click', function() {
+                isMinimalMode = !isMinimalMode;
+                
+                contentSections.forEach(function(section) {
+                    section.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                    section.style.opacity = isMinimalMode ? '0' : '1';
+                    section.style.transform = isMinimalMode ? 'translateY(20px)' : 'translateY(0)';
+                    section.style.pointerEvents = isMinimalMode ? 'none' : 'auto';
+                });
+                
+                if (bgImage) {
+                    bgImage.style.transition = 'filter 0.5s ease';
+                    bgImage.style.filter = isMinimalMode ? 'blur(0px)' : 'blur(0px)';
+                }
+                
+                minimalModeToggle.classList.toggle('bg-primary/20', isMinimalMode);
+                minimalModeToggle.classList.toggle('dark:bg-primary-dark/20', isMinimalMode);
+                minimalModeToggle.querySelector('i').classList.toggle('text-primary', isMinimalMode);
+                minimalModeToggle.querySelector('i').classList.toggle('dark:text-primary-dark', isMinimalMode);
+            });
+            
+            // ===== 活动图表 =====
+            let activityChart = null;
+            const ctx = document.getElementById('activityChart');
+            
+            function createChart(isDark) {
+                const textColor = isDark ? '#9CA3AF' : '#4B5563';
+                const borderColor = isDark ? '#9DDCFF' : '#36A8E8';
+                const bgColor = isDark ? 'rgba(157, 220, 255, 0.16)' : 'rgba(54, 168, 232, 0.13)';
+                const gridColor = isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)';
+                
+                return new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'],
+                        datasets: [{
+                            label: '学习与项目投入',
+                            data: [36, 38, 44, 48, 52, 58, 57, 63, 68, 73, 70, 76],
+                            borderColor: borderColor,
+                            backgroundColor: bgColor,
+                            tension: 0.4,
+                            fill: true,
+                            pointBackgroundColor: borderColor,
+                            pointBorderColor: isDark ? '#06101D' : '#FFFFFF',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            pointHoverRadius: 7
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                                backgroundColor: isDark ? 'rgba(6, 16, 29, 0.9)' : 'rgba(255, 255, 255, 0.9)',
+                                titleColor: isDark ? '#edf8ff' : '#171b23',
+                                bodyColor: isDark ? '#9CA3AF' : '#4B5563',
+                                borderColor: isDark ? 'rgba(157, 220, 255, 0.2)' : 'rgba(54, 168, 232, 0.2)',
+                                borderWidth: 1
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: { color: gridColor },
+                                ticks: { color: textColor }
+                            },
+                            x: {
+                                grid: { display: false },
+                                ticks: { color: textColor }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            function updateChartTheme() {
+                if (activityChart) {
+                    activityChart.destroy();
+                }
+                if (ctx) {
+                    const isDark = htmlElement.classList.contains('dark');
+                    activityChart = createChart(isDark);
+                }
+            }
+            
+            if (ctx) {
+                const isDark = htmlElement.classList.contains('dark');
+                activityChart = createChart(isDark);
+            }
+            
+            // ===== 滚动触发动画 (reveal) =====
+            const revealObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('revealed');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+            
+            document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(function(el) {
+                revealObserver.observe(el);
+            });
+            
+            // ===== 项目卡片交错动画 =====
+            const projectItems = document.querySelectorAll('.repo-item');
+            projectItems.forEach(function(item, index) {
+                item.classList.add('reveal');
+                item.style.transitionDelay = (index * 0.1) + 's';
+            });
+            
+            // ===== 统计信息卡片动画 =====
+            const infoTiles = document.querySelectorAll('.info-tile');
+            infoTiles.forEach(function(tile, index) {
+                tile.classList.add('reveal-scale');
+                tile.style.transitionDelay = (index * 0.08) + 's';
+            });
+            
+            // ===== 技能标签动画 =====
+            const skillTags = document.querySelectorAll('.project-tag');
+            skillTags.forEach(function(tag, index) {
+                tag.classList.add('reveal');
+                tag.style.transitionDelay = (index * 0.05) + 's';
+            });
+            
+            // ===== 兴趣标签动画 =====
+            const interestTags = document.querySelectorAll('.glass-panel .flex.flex-wrap.gap-2 span');
+            interestTags.forEach(function(tag, index) {
+                tag.classList.add('reveal');
+                tag.style.transitionDelay = (index * 0.05) + 's';
+            });
+            
+            // ===== 页脚淡入 =====
+            const footer = document.querySelector('footer');
+            if (footer) {
+                footer.classList.add('reveal');
+            }
+            
+            // ===== 触发一次初始检查 =====
+            setTimeout(function() {
+                revealObserver.disconnect();
+                document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(function(el) {
+                    const rect = el.getBoundingClientRect();
+                    const windowHeight = window.innerHeight;
+                    if (rect.top < windowHeight - 60) {
+                        el.classList.add('revealed');
+                    } else {
+                        revealObserver.observe(el);
+                    }
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
