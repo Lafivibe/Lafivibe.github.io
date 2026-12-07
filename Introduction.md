@@ -47,4 +47,4 @@ I am a second-year undergraduate student majoring in Industrial Design at the Co
 ## Contact
 
 - Email: 3240106163@zju.edu.cn
-- GitHub: https://github.com/xihucuyudaichi
+- GitHub: https://github.com/Lafivibe
